@@ -1,18 +1,12 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Maintenance;
+import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.Mapper.MaintenanceMapper;
+import tn.esprit.autoloc.dto.MaintenanceDto;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
 @RestController
@@ -21,26 +15,32 @@ import tn.esprit.autoloc.service.IMaintenanceService;
 public class MaintenanceController {
 
     private final IMaintenanceService maintenanceService;
+    private final MaintenanceMapper maintenanceMapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Maintenance create(@RequestBody Maintenance maintenance) {
-        return maintenanceService.create(maintenance);
+    public MaintenanceDto create(@Valid @RequestBody MaintenanceDto dto) {
+        return maintenanceMapper.toDto(
+                maintenanceService.create(maintenanceMapper.toEntity(dto)));
     }
 
     @GetMapping("/{id}")
-    public Maintenance findById(@PathVariable Long id) {
-        return maintenanceService.findById(id);
+    public MaintenanceDto findById(@PathVariable Long id) {
+        return maintenanceMapper.toDto(maintenanceService.findById(id));
     }
 
     @GetMapping
-    public List<Maintenance> findAll() {
-        return maintenanceService.findAll();
+    public List<MaintenanceDto> findAll() {
+        return maintenanceService.findAll().stream()
+                .map(maintenanceMapper::toDto)
+                .toList();
     }
 
     @PutMapping("/{id}")
-    public Maintenance update(@PathVariable Long id, @RequestBody Maintenance maintenance) {
-        return maintenanceService.update(id, maintenance);
+    public MaintenanceDto update(@PathVariable Long id,
+                                 @Valid @RequestBody MaintenanceDto dto) {
+        return maintenanceMapper.toDto(
+                maintenanceService.update(id, maintenanceMapper.toEntity(dto)));
     }
 
     @DeleteMapping("/{id}")

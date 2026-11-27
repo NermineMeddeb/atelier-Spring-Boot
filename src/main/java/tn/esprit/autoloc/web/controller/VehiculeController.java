@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,8 +18,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.Mapper.VehiculeMapper;
 import tn.esprit.autoloc.service.IVehiculeService;
+import tn.esprit.autoloc.dto.VehiculeDTO;
+
 
 @RestController
 @RequestMapping("/api/vehicules")
@@ -27,6 +30,7 @@ import tn.esprit.autoloc.service.IVehiculeService;
 public class VehiculeController {
 
     private final IVehiculeService vehiculeService;
+    private final VehiculeMapper vehiculeMapper;
 
     @Operation(summary = "Créer un vehicule", description = "Crée un vehicule à partir du corps JSON fourni.")
     @ApiResponses({
@@ -35,8 +39,9 @@ public class VehiculeController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Vehicule create(@RequestBody Vehicule vehicule) {
-        return vehiculeService.create(vehicule);
+    public VehiculeDTO create(@Valid @RequestBody VehiculeDTO dto) {
+        return vehiculeMapper.toDto(
+                vehiculeService.create(vehiculeMapper.toEntity(dto)));
     }
 
     @Operation(summary = "Consulter un vehicule", description = "Retourne un vehicule par son identifiant.")
@@ -45,15 +50,17 @@ public class VehiculeController {
             @ApiResponse(responseCode = "404", description = "Vehicule introuvable")
     })
     @GetMapping("/{id}")
-    public Vehicule findById(@Parameter(description = "Identifiant de un vehicule") @PathVariable Long id) {
-        return vehiculeService.findById(id);
+    public VehiculeDTO findById(@Parameter(description = "Identifiant de un vehicule") @PathVariable Long id) {
+        return vehiculeMapper.toDto(vehiculeService.findById(id));
     }
 
     @Operation(summary = "Lister les vehicules", description = "Retourne la liste de tous les vehicules.")
     @ApiResponse(responseCode = "200", description = "Liste retournée (éventuellement vide)")
     @GetMapping
-    public List<Vehicule> findAll() {
-        return vehiculeService.findAll();
+    public List<VehiculeDTO> findAll() {
+        return vehiculeService.findAll().stream()
+                .map(vehiculeMapper::toDto)
+                .toList();
     }
 
     @Operation(summary = "Modifier un vehicule", description = "Met à jour un vehicule existant.")
@@ -63,9 +70,10 @@ public class VehiculeController {
             @ApiResponse(responseCode = "404", description = "Vehicule introuvable")
     })
     @PutMapping("/{id}")
-    public Vehicule update(@Parameter(description = "Identifiant de un vehicule") @PathVariable Long id,
-                           @RequestBody Vehicule vehicule) {
-        return vehiculeService.update(id, vehicule);
+    public VehiculeDTO update(@Parameter(description = "Identifiant de un vehicule") @PathVariable Long id,
+                              @Valid @RequestBody VehiculeDTO dto) {
+        return vehiculeMapper.toDto(
+                vehiculeService.update(id, vehiculeMapper.toEntity(dto)));
     }
 
     @Operation(summary = "Supprimer un vehicule", description = "Supprime un vehicule par son identifiant.")

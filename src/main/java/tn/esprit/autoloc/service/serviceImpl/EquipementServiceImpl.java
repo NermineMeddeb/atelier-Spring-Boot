@@ -1,4 +1,4 @@
-package tn.esprit.autoloc.service;
+package tn.esprit.autoloc.service.serviceImpl;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IEquipementRepository;
+import tn.esprit.autoloc.service.IEquipementService;
 
 @Service
 @RequiredArgsConstructor
@@ -17,9 +18,8 @@ public class EquipementServiceImpl implements IEquipementService {
     public Equipement create(Equipement equipement) {
         if (equipement.getIdEquipement() != null) {
             throw new IllegalArgumentException(
-                    "Un nouveau equipement ne doit pas avoir d'identifiant");
+                    "Un nouvel équipement ne doit pas avoir d'identifiant");
         }
-        valider(equipement);
         return equipementRepository.save(equipement);
     }
 
@@ -36,7 +36,6 @@ public class EquipementServiceImpl implements IEquipementService {
 
     @Override
     public Equipement update(Long id, Equipement equipement) {
-        valider(equipement);
         Equipement existant = findById(id);
         existant.setLibelle(equipement.getLibelle());
         return equipementRepository.save(existant);
@@ -48,13 +47,5 @@ public class EquipementServiceImpl implements IEquipementService {
             throw new ResourceNotFoundException("Equipement", id);
         }
         equipementRepository.deleteById(id);
-    }
-
-    private void valider(Equipement equipement) {
-        if (isBlank(equipement.getLibelle())) throw new IllegalArgumentException("Le libellé de l'équipement est obligatoire");
-    }
-
-    private static boolean isBlank(String valeur) {
-        return valeur == null || valeur.isBlank();
     }
 }
