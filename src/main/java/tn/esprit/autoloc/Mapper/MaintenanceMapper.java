@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.Mapper;
 
-
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
@@ -18,7 +17,8 @@ public interface MaintenanceMapper {
     Maintenance toEntity(MaintenanceDto dto);
 
     default Vehicule toVehicule(Long id) {
-        if (id == null) return null;
+        if (id == null)
+            return null;
         Vehicule vehicule = new Vehicule();
         vehicule.setIdVehicule(id);
         return vehicule;

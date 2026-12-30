@@ -18,7 +18,8 @@ public interface ContratMapper {
     Contrat toEntity(ContratDTO dto);
 
     default Reservation toReservation(Long id) {
-        if (id == null) return null;
+        if (id == null)
+            return null;
         Reservation reservation = new Reservation();
         reservation.setIdReservation(id);
         return reservation;

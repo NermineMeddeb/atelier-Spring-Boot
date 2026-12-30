@@ -11,7 +11,6 @@ import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.VehiculeDTO;
-import tn.esprit.autoloc.dto.VehiculeDTO;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface VehiculeMapper {
@@ -27,13 +26,15 @@ public interface VehiculeMapper {
 
     // Set<Equipement> -> List<Long>
     default List<Long> equipementsToIds(Set<Equipement> equipements) {
-        if (equipements == null) return Collections.emptyList();
+        if (equipements == null)
+            return Collections.emptyList();
         return equipements.stream().map(Equipement::getIdEquipement).toList();
     }
 
     // List<Long> -> Set<Equipement>
     default Set<Equipement> idsToEquipements(List<Long> ids) {
-        if (ids == null) return Collections.emptySet();
+        if (ids == null)
+            return Collections.emptySet();
         return ids.stream().map(id -> {
             Equipement e = new Equipement();
             e.setIdEquipement(id);
@@ -42,7 +43,8 @@ public interface VehiculeMapper {
     }
 
     default Agence idToAgence(Long id) {
-        if (id == null) return null;
+        if (id == null)
+            return null;
         Agence agence = new Agence();
         agence.setIdAgence(id);
         return agence;

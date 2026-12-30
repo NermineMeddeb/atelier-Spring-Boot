@@ -25,8 +25,19 @@ public class ReservationWithContratRequestDTO {
     private BigDecimal montantTotal;
     private Boolean valide;
 
-    public ReservationDto getReservationDto() { return reservation; }
-    public void setReservationDto(ReservationDto reservation) { this.reservation = reservation; }
-    public ContratDTO getContratDto() { return contrat; }
-    public void setContratDto(ContratDTO contrat) { this.contrat = contrat; }
+    public ReservationDto getReservationDto() {
+        return reservation;
+    }
+
+    public void setReservationDto(ReservationDto reservation) {
+        this.reservation = reservation;
+    }
+
+    public ContratDTO getContratDto() {
+        return contrat;
+    }
+
+    public void setContratDto(ContratDTO contrat) {
+        this.contrat = contrat;
+    }
 }

@@ -5,7 +5,13 @@ import tn.esprit.autoloc.domain.Paiement;
 
 public interface IPaiementService {
 
+    Paiement create(Long contratId, Paiement paiement);
+
     Paiement findById(Long id);
 
     List<Paiement> findAll();
+
+    Paiement update(Long id, Paiement paiement);
+
+    void deleteById(Long id);
 }

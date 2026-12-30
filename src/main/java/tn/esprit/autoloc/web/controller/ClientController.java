@@ -67,7 +67,7 @@ public class ClientController {
     })
     @PutMapping("/{id}")
     public ClientDto update(@Parameter(description = "Identifiant du client") @PathVariable Long id,
-                            @Valid @RequestBody ClientDto dto) {
+            @Valid @RequestBody ClientDto dto) {
         return clientMapper.toDto(clientService.update(id, clientMapper.toEntity(dto)));
     }
 

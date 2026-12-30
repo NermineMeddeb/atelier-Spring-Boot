@@ -17,7 +17,8 @@ public interface EmployeMapper {
     Employe toEntity(EmployeDto dto);
 
     default Agence toAgence(Long id) {
-        if (id == null) return null;
+        if (id == null)
+            return null;
         Agence agence = new Agence();
         agence.setIdAgence(id);
         return agence;

@@ -58,10 +58,6 @@ public class Vehicule {
     private List<Reservation> reservations = new ArrayList<>();
 
     @ManyToMany
-    @JoinTable(
-            name = "vehicule_equipement",
-            joinColumns = @JoinColumn(name = "vehicule_id"),
-            inverseJoinColumns = @JoinColumn(name = "equipement_id")
-    )
+    @JoinTable(name = "vehicule_equipement", joinColumns = @JoinColumn(name = "vehicule_id"), inverseJoinColumns = @JoinColumn(name = "equipement_id"))
     private Set<Equipement> equipements = new HashSet<>();
 }

@@ -67,7 +67,7 @@ public class AgenceController {
     })
     @PutMapping("/{id}")
     public AgenceDto update(@Parameter(description = "Identifiant de l'agence") @PathVariable Long id,
-                            @Valid @RequestBody AgenceDto dto) {
+            @Valid @RequestBody AgenceDto dto) {
         return agenceMapper.toDto(agenceService.update(id, agenceMapper.toEntity(dto)));
     }
 

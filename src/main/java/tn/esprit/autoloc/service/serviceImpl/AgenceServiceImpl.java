@@ -55,9 +55,12 @@ public class AgenceServiceImpl implements IAgenceService {
     }
 
     private void valider(Agence agence) {
-        if (isBlank(agence.getNom())) throw new IllegalArgumentException("Le nom de l'agence est obligatoire");
-        if (isBlank(agence.getVille())) throw new IllegalArgumentException("La ville de l'agence est obligatoire");
-        if (isBlank(agence.getAdresse())) throw new IllegalArgumentException("L'adresse de l'agence est obligatoire");
+        if (isBlank(agence.getNom()))
+            throw new IllegalArgumentException("Le nom de l'agence est obligatoire");
+        if (isBlank(agence.getVille()))
+            throw new IllegalArgumentException("La ville de l'agence est obligatoire");
+        if (isBlank(agence.getAdresse()))
+            throw new IllegalArgumentException("L'adresse de l'agence est obligatoire");
     }
 
     private static boolean isBlank(String valeur) {

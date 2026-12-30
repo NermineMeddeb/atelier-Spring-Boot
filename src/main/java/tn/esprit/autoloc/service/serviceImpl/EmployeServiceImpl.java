@@ -55,9 +55,12 @@ public class EmployeServiceImpl implements IEmployeService {
     }
 
     private void valider(Employe employe) {
-        if (isBlank(employe.getNom())) throw new IllegalArgumentException("Le nom de l'employé est obligatoire");
-        if (isBlank(employe.getPrenom())) throw new IllegalArgumentException("Le prénom de l'employé est obligatoire");
-        if (employe.getRole() == null) throw new IllegalArgumentException("Le rôle de l'employé est obligatoire");
+        if (isBlank(employe.getNom()))
+            throw new IllegalArgumentException("Le nom de l'employé est obligatoire");
+        if (isBlank(employe.getPrenom()))
+            throw new IllegalArgumentException("Le prénom de l'employé est obligatoire");
+        if (employe.getRole() == null)
+            throw new IllegalArgumentException("Le rôle de l'employé est obligatoire");
     }
 
     private static boolean isBlank(String valeur) {

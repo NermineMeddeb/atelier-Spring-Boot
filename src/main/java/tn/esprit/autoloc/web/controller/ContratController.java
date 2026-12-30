@@ -6,18 +6,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.Mapper.ContratMapper;
 import tn.esprit.autoloc.dto.ContratDTO;
 import tn.esprit.autoloc.service.IContratService;
@@ -67,7 +62,7 @@ public class ContratController {
     })
     @PutMapping("/{id}")
     public ContratDTO update(@Parameter(description = "Identifiant du contrat") @PathVariable Long id,
-                             @Valid @RequestBody ContratDTO dto) {
+            @Valid @RequestBody ContratDTO dto) {
         return contratMapper.toDto(contratService.update(id, contratMapper.toEntity(dto)));
     }
 
@@ -80,5 +75,20 @@ public class ContratController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant du contrat") @PathVariable Long id) {
         contratService.deleteById(id);
+    }
+
+    @Operation(summary = "Affecter un contrat à une réservation (par dates)", description = "Retrouve la réservation correspondant aux dates de début et de fin, puis lui crée un contrat à la date de signature indiquée.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Contrat créé et affecté à la réservation"),
+            @ApiResponse(responseCode = "400", description = "Date de signature manquante"),
+            @ApiResponse(responseCode = "404", description = "Aucune réservation pour ces dates"),
+            @ApiResponse(responseCode = "409", description = "Plusieurs réservations trouvées ou contrat déjà existant")
+    })
+    @PostMapping("/affecter")
+    public ContratDTO affecterContrat(
+            @Parameter(description = "Date de signature du contrat (AAAA-MM-JJ)") @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateSignature,
+            @Parameter(description = "Date de début de la réservation (AAAA-MM-JJ)") @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @Parameter(description = "Date de fin de la réservation (AAAA-MM-JJ)") @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return contratService.affecterContratAReservation(dateSignature, dateDebut, dateFin);
     }
 }

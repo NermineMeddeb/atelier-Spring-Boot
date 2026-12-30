@@ -1,0 +1,194 @@
+{
+  "info": {
+    "_postman_id": "d47d29c8-8226-4b9e-832b-2e839a890081",
+    "name": "AutoLoc API",
+    "description": "Postman collection generated from this project's Spring REST controllers. Run Create and lookup before Update, Workflow, and Queries. IDs returned by create requests are saved as collection variables. Review test data and run Cleanup manually when finished.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081" },
+    { "key": "agenceId", "value": "1" },
+    { "key": "clientId", "value": "1" },
+    { "key": "employeId", "value": "1" },
+    { "key": "equipementId", "value": "1" },
+    { "key": "vehiculeId", "value": "1" },
+    { "key": "reservationId", "value": "1" },
+    { "key": "contratId", "value": "1" },
+    { "key": "maintenanceId", "value": "1" },
+    { "key": "paiementId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create and lookup",
+      "item": [
+        {
+          "name": "Create agence",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Agence Postman\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"10 Avenue Habib Bourguiba\",\n  \"telephone\": \"+21670000001\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/agences"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });", "const data = pm.response.json(); if (data.idAgence) pm.collectionVariables.set('agenceId', data.idAgence);"] } }]
+        },
+        { "name": "List agences", "request": { "method": "GET", "url": "{{baseUrl}}/api/agences" } },
+        { "name": "Get agence", "request": { "method": "GET", "url": "{{baseUrl}}/api/agences/{{agenceId}}" } },
+        {
+          "name": "Create client",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Test\",\n  \"prenom\": \"Postman\",\n  \"email\": \"postman.client@example.com\",\n  \"telephone\": \"+21670000002\",\n  \"numPermis\": \"PM-TEST-001\",\n  \"dateInscription\": \"2026-01-15\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/clients"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });", "const data = pm.response.json(); if (data.idClient) pm.collectionVariables.set('clientId', data.idClient);"] } }]
+        },
+        { "name": "List clients", "request": { "method": "GET", "url": "{{baseUrl}}/api/clients" } },
+        { "name": "Get client", "request": { "method": "GET", "url": "{{baseUrl}}/api/clients/{{clientId}}" } },
+        {
+          "name": "Create employe",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Agent\",\n  \"prenom\": \"Postman\",\n  \"role\": \"AGENT\",\n  \"agenceId\": {{agenceId}}\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/employes"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });", "const data = pm.response.json(); if (data.idEmploye) pm.collectionVariables.set('employeId', data.idEmploye);"] } }]
+        },
+        { "name": "List employes", "request": { "method": "GET", "url": "{{baseUrl}}/api/employes" } },
+        { "name": "Get employe", "request": { "method": "GET", "url": "{{baseUrl}}/api/employes/{{employeId}}" } },
+        {
+          "name": "Create equipement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"libelle\": \"GPS Postman\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/equipements"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });", "const data = pm.response.json(); if (data.idEquipement) pm.collectionVariables.set('equipementId', data.idEquipement);"] } }]
+        },
+        { "name": "List equipements", "request": { "method": "GET", "url": "{{baseUrl}}/api/equipements" } },
+        { "name": "Get equipement", "request": { "method": "GET", "url": "{{baseUrl}}/api/equipements/{{equipementId}}" } },
+        {
+          "name": "Create vehicule",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"immatriculation\": \"PM-TEST-001\",\n  \"marque\": \"Toyota\",\n  \"modele\": \"Yaris\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 85.00,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": {{agenceId}},\n  \"equipementIds\": []\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/vehicules"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });", "const data = pm.response.json(); if (data.idVehicule) pm.collectionVariables.set('vehiculeId', data.idVehicule);"] } }]
+        },
+        { "name": "List vehicules", "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules" } },
+        { "name": "Get vehicule", "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}" } },
+        {
+          "name": "Create reservation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"dateDebut\": \"2026-12-01\",\n  \"dateFin\": \"2026-12-05\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehiculeId\": {{vehiculeId}},\n  \"clientId\": {{clientId}}\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/reservations"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });", "const data = pm.response.json(); if (data.idReservation) pm.collectionVariables.set('reservationId', data.idReservation);"] } }]
+        },
+        { "name": "List reservations", "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations" } },
+        { "name": "Get reservation", "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations/{{reservationId}}" } },
+        {
+          "name": "Create contrat",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"dateSignature\": \"2026-11-30\",\n  \"montantTotal\": 340.00,\n  \"valide\": true,\n  \"reservationId\": {{reservationId}},\n  \"paiements\": []\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/contrats"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });", "const data = pm.response.json(); if (data.idContrat) pm.collectionVariables.set('contratId', data.idContrat);"] } }]
+        },
+        { "name": "List contrats", "request": { "method": "GET", "url": "{{baseUrl}}/api/contrats" } },
+        { "name": "Get contrat", "request": { "method": "GET", "url": "{{baseUrl}}/api/contrats/{{contratId}}" } },
+        {
+          "name": "Create maintenance",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"dateDebut\": \"2026-11-20\",\n  \"dateFin\": \"2026-11-21\",\n  \"description\": \"Postman maintenance test\",\n  \"vehiculeId\": {{vehiculeId}}\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/maintenances"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });", "const data = pm.response.json(); if (data.idMaintenance) pm.collectionVariables.set('maintenanceId', data.idMaintenance);"] } }]
+        },
+        { "name": "List maintenances", "request": { "method": "GET", "url": "{{baseUrl}}/api/maintenances" } },
+        { "name": "Get maintenance", "request": { "method": "GET", "url": "{{baseUrl}}/api/maintenances/{{maintenanceId}}" } },
+        {
+          "name": "Create paiement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"montant\": 100.00,\n  \"datePaiement\": \"2026-11-30\",\n  \"modePaiement\": \"CARTE\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/paiements?contratId={{contratId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });", "const data = pm.response.json(); if (data.idPaiement) pm.collectionVariables.set('paiementId', data.idPaiement);"] } }]
+        },
+        { "name": "List paiements", "request": { "method": "GET", "url": "{{baseUrl}}/api/paiements" } },
+        { "name": "Get paiement", "request": { "method": "GET", "url": "{{baseUrl}}/api/paiements/{{paiementId}}" } }
+      ]
+    },
+    {
+      "name": "Update",
+      "item": [
+        { "name": "Update agence", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Agence Postman Updated\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"10 Avenue Habib Bourguiba\",\n  \"telephone\": \"+21670000001\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/agences/{{agenceId}}" } },
+        { "name": "Update client", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nom\": \"TestUpdated\",\n  \"prenom\": \"Postman\",\n  \"email\": \"postman.client@example.com\",\n  \"telephone\": \"+21670000002\",\n  \"numPermis\": \"PM-TEST-001\",\n  \"dateInscription\": \"2026-01-15\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/clients/{{clientId}}" } },
+        { "name": "Update employe", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nom\": \"AgentUpdated\",\n  \"prenom\": \"Postman\",\n  \"role\": \"AGENT\",\n  \"agenceId\": {{agenceId}}\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/employes/{{employeId}}" } },
+        { "name": "Update equipement", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"libelle\": \"GPS Postman Updated\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/equipements/{{equipementId}}" } },
+        { "name": "Update vehicule", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"immatriculation\": \"PM-TEST-001\",\n  \"marque\": \"Toyota\",\n  \"modele\": \"Yaris\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90.00,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": {{agenceId}},\n  \"equipementIds\": []\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}" } },
+        { "name": "Update reservation", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"dateDebut\": \"2026-12-01\",\n  \"dateFin\": \"2026-12-05\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehiculeId\": {{vehiculeId}},\n  \"clientId\": {{clientId}}\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/reservations/{{reservationId}}" } },
+        { "name": "Update contrat", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"dateSignature\": \"2026-11-30\",\n  \"montantTotal\": 340.00,\n  \"valide\": true,\n  \"reservationId\": {{reservationId}},\n  \"paiements\": []\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/contrats/{{contratId}}" } },
+        { "name": "Update maintenance", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"dateDebut\": \"2026-11-20\",\n  \"dateFin\": \"2026-11-21\",\n  \"description\": \"Postman maintenance updated\",\n  \"vehiculeId\": {{vehiculeId}}\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/maintenances/{{maintenanceId}}" } },
+        { "name": "Update paiement", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"montant\": 120.00,\n  \"datePaiement\": \"2026-11-30\",\n  \"modePaiement\": \"CARTE\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/paiements/{{paiementId}}" } }
+      ]
+    },
+    {
+      "name": "Workflow endpoints",
+      "item": [
+        { "name": "Assign equipment to vehicle", "request": { "method": "PUT", "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}/equipements/{{equipementId}}" } },
+        { "name": "Assign maintenance by registration", "request": { "method": "POST", "url": "{{baseUrl}}/api/vehicules/maintenance?description=Postman%20workflow%20test&immatriculation=PM-TEST-001" } },
+        { "name": "Assign client to reservation", "request": { "method": "PUT", "url": "{{baseUrl}}/api/reservations/{{reservationId}}/client?nom=Test&prenom=Postman" } },
+        {
+          "name": "Create reservation with contract",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reservation\": {\n    \"dateDebut\": \"2027-01-10\",\n    \"dateFin\": \"2027-01-12\",\n    \"statut\": \"EN_ATTENTE\",\n    \"vehiculeId\": {{vehiculeId}},\n    \"clientId\": {{clientId}}\n  },\n  \"contrat\": {\n    \"dateSignature\": \"2027-01-09\",\n    \"montantTotal\": 180.00,\n    \"valide\": true,\n    \"paiements\": []\n  }\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/reservations/avec-contrat"
+          }
+        },
+        { "name": "Assign contract to reservation by dates", "request": { "method": "POST", "url": "{{baseUrl}}/api/contrats/affecter?dateSignature=2027-01-09&dateDebut=2027-01-10&dateFin=2027-01-12" } }
+      ]
+    },
+    {
+      "name": "Business queries",
+      "item": [
+        { "name": "Client contracts", "request": { "method": "GET", "url": "{{baseUrl}}/api/requetes/contrats-client?nom=Test&prenom=Postman" } },
+        { "name": "Reservations by client, vehicle and period", "request": { "method": "GET", "url": "{{baseUrl}}/api/requetes/reservations?clientId={{clientId}}&vehiculeId={{vehiculeId}}&debut=2026-12-01&fin=2026-12-05" } },
+        { "name": "Agences by minimum contract amount", "request": { "method": "GET", "url": "{{baseUrl}}/api/requetes/agences?montant=100" } },
+        { "name": "Available vehicles", "request": { "method": "GET", "url": "{{baseUrl}}/api/requetes/vehicules-disponibles?ville=Tunis&categorie=CITADINE&debut=2027-02-01&fin=2027-02-03" } },
+        { "name": "Revenue by agence", "request": { "method": "GET", "url": "{{baseUrl}}/api/requetes/chiffre-affaires" } },
+        { "name": "Contracts expiring soon", "request": { "method": "GET", "url": "{{baseUrl}}/api/requetes/echeances?heures=48" } },
+        { "name": "Top five clients", "request": { "method": "GET", "url": "{{baseUrl}}/api/requetes/top-clients" } }
+      ]
+    },
+    {
+      "name": "Cleanup (run manually)",
+      "description": "Deletes the test records created by this collection. Run only after testing; deletion may be rejected if the API/database still has dependent records.",
+      "item": [
+        { "name": "Delete paiement", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/paiements/{{paiementId}}" } },
+        { "name": "Delete contrat", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/contrats/{{contratId}}" } },
+        { "name": "Delete reservation", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/reservations/{{reservationId}}" } },
+        { "name": "Delete maintenance", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/maintenances/{{maintenanceId}}" } },
+        { "name": "Delete vehicule", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}" } },
+        { "name": "Delete employe", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/employes/{{employeId}}" } },
+        { "name": "Delete equipement", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/equipements/{{equipementId}}" } },
+        { "name": "Delete client", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/clients/{{clientId}}" } },
+        { "name": "Delete agence", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/agences/{{agenceId}}" } }
+      ]
+    }
+  ]
+}

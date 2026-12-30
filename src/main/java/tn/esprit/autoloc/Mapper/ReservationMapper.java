@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.Mapper;
 
-
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
@@ -21,14 +20,16 @@ public interface ReservationMapper {
     Reservation toEntity(ReservationDto dto);
 
     default Client toClient(Long id) {
-        if (id == null) return null;
+        if (id == null)
+            return null;
         Client client = new Client();
         client.setIdClient(id);
         return client;
     }
 
     default Vehicule toVehicule(Long id) {
-        if (id == null) return null;
+        if (id == null)
+            return null;
         Vehicule vehicule = new Vehicule();
         vehicule.setIdVehicule(id);
         return vehicule;

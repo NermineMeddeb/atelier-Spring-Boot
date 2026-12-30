@@ -57,8 +57,10 @@ public class ClientServiceImpl implements IClientService {
     }
 
     private void valider(Client client) {
-        if (isBlank(client.getNom())) throw new IllegalArgumentException("Le nom du client est obligatoire");
-        if (isBlank(client.getEmail())) throw new IllegalArgumentException("L'e-mail du client est obligatoire");
+        if (isBlank(client.getNom()))
+            throw new IllegalArgumentException("Le nom du client est obligatoire");
+        if (isBlank(client.getEmail()))
+            throw new IllegalArgumentException("L'e-mail du client est obligatoire");
     }
 
     private static boolean isBlank(String valeur) {

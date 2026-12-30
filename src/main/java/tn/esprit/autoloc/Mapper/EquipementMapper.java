@@ -9,6 +9,7 @@ import tn.esprit.autoloc.dto.EquipementDto;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface EquipementMapper {
     EquipementDto toDto(Equipement equipement);
+
     @Mapping(target = "idEquipement", ignore = true)
     Equipement toEntity(EquipementDto dto);
 }

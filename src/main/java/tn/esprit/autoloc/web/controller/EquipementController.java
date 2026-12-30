@@ -67,7 +67,7 @@ public class EquipementController {
     })
     @PutMapping("/{id}")
     public EquipementDto update(@Parameter(description = "Identifiant de l'équipement") @PathVariable Long id,
-                                @Valid @RequestBody EquipementDto dto) {
+            @Valid @RequestBody EquipementDto dto) {
         return equipementMapper.toDto(equipementService.update(id, equipementMapper.toEntity(dto)));
     }
 

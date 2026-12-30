@@ -55,7 +55,8 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     }
 
     private void valider(Maintenance maintenance) {
-        if (maintenance.getDateDebut() == null) throw new IllegalArgumentException("La date de début est obligatoire");
+        if (maintenance.getDateDebut() == null)
+            throw new IllegalArgumentException("La date de début est obligatoire");
         if (maintenance.getDateFin() != null && maintenance.getDateFin().isBefore(maintenance.getDateDebut()))
             throw new IllegalArgumentException("La date de fin ne doit pas être antérieure à la date de début");
     }

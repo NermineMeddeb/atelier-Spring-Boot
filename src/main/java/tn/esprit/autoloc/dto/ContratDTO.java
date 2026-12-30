@@ -8,11 +8,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 public record ContratDTO(
-        Long idContrat,
-        @NotNull(message = "La date de signature est obligatoire.") LocalDate dateSignature,
-        @NotNull(message = "Le montant total du contrat est obligatoire.")
-        @PositiveOrZero(message = "Le montant total du contrat doit être positif ou nul.") BigDecimal montantTotal,
-        boolean valide,
-        Long reservationId,
-        List<@Valid PaiementDto> paiements
-) {}
+                Long idContrat,
+                @NotNull(message = "La date de signature est obligatoire.") LocalDate dateSignature,
+                @NotNull(message = "Le montant total du contrat est obligatoire.") @PositiveOrZero(message = "Le montant total du contrat doit être positif ou nul.") BigDecimal montantTotal,
+                boolean valide,
+                Long reservationId,
+                List<@Valid PaiementDto> paiements) {
+}

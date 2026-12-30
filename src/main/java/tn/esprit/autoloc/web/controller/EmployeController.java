@@ -67,7 +67,7 @@ public class EmployeController {
     })
     @PutMapping("/{id}")
     public EmployeDto update(@Parameter(description = "Identifiant de l'employé") @PathVariable Long id,
-                             @Valid @RequestBody EmployeDto dto) {
+            @Valid @RequestBody EmployeDto dto) {
         return employeMapper.toDto(employeService.update(id, employeMapper.toEntity(dto)));
     }
 
